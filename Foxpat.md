@@ -113,3 +113,125 @@ function events.patting(entity, block, boundingBox, allowHearts)
   print("You are patting something")
 end
 ```
+
+# Configuration
+Foxpat has several configs which you could change. All configs can be changed by overwriting the table entry in `FOXAPI.foxpat.config`. An example of setting the `swingArm` config is shown below.
+
+```lua
+FOXAPI.foxpat.config.swingArm = true
+```
+
+> [!NOTE]
+> Just like with events, you need to require the api to do this.
+
+## `swingArm`
+Whether patting should swing your arm. Recommended to turn this off when you set a pat animation.
+
+| Type | Default |
+| - | - |
+| boolean | `true` |
+
+## `patAnimation`
+What animation should be played while you're patting.
+
+| Type | Default |
+| - | - |
+| Animation | - |
+
+## `patParticle`
+What particle should play while you're patting.
+
+| Type | Default |
+| - | - |
+| Minecraft.particleID | `"minecraft:heart"` |
+
+## `playMobSounds`
+Whether patting a mob plays a sound.
+
+| Type | Default |
+| - | - |
+| boolean | `true` |
+
+## `mobSoundPitch`
+The pitch mob sounds will be played at.
+
+| Type | Default |
+| - | - |
+| number | `1` |
+
+## `mobSoundRange`
+How varied the mob sound pitch will be.
+
+| Type | Default |
+| - | - |
+| number | `0.25` |
+
+## `playNoteSounds`
+Whether patting a player head plays the noteblock sound associated with that head.
+
+| Type | Default |
+| - | - |
+| boolean | `true` |
+
+## `noteSoundPitch`
+Set the pitch player head noteblock sounds will be played at.
+
+| Type | Default |
+| - | - |
+| number | `1` |
+
+## `noteSoundRange`
+How varied the noteblock sound pitch will be.
+
+| Type | Default |
+| - | - |
+| number | `0.25` |
+
+## `requireCrouch`
+Whether you have to be crouching after your first crouch to continue patting.
+
+| Type | Default |
+| - | - |
+| boolean | `false` |
+
+## `requireEmptyHand`
+Whether an empty hand is required for patting.
+
+| Type | Default |
+| - | - |
+| boolean | `true` |
+
+## `requireEmptyOffHand`
+Whether an empty offhand is required for patting.
+
+| Type | Default |
+| - | - |
+| boolean | `false` |
+
+## `actAsInteractable`
+If you want another player to simply right click you or your player head without crouching or while holding an item.
+
+| Type | Default |
+| - | - |
+| boolean | `false` |
+
+## `patDelay`
+How often patting should occur in ticks.
+
+| Type | Default |
+| - | - |
+| number | `3` |
+
+## `holdFor`
+How long should it be after the last pat before you're considered no longer patting. Shouldn't be made less than `patDelay`.
+
+| Type | Default |
+| - | - |
+| number | `10` |
+
+## `boundingBox`
+A custom bounding box that defines where people can pat you and the area that hearts get spawned on you.
+
+| Type | Default |
+| - | - |
+| Vector3 | - |
