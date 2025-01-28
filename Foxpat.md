@@ -3,6 +3,9 @@ Foxpat allows you to pat other players by holding crouch and right clicking.
 # Events
 Uses Figura's EventsAPI. As such, events can be registered the same way you register built-in events.
 
+> [!NOTE]
+> FOXAPI custom events are not global. You need to require the api to use these events.
+
 ## `ENTITY_PAT()`
 This event runs when you get patted or unpatted.
 
@@ -77,5 +80,36 @@ function events.skull_pat(patter, state, coordinates)
   if state == 1 then -- State is 1
     print("Your skull at " .. tostring(coordinates) .. " stopped being patted by " .. patter:getName())
   end
+end
+```
+
+---
+
+## `PATTING()`
+This event runs when you pat another player, entity, or block. It can be used as an alternative to summoning particles.
+
+**Callback:**
+
+| Name | Type | Description |
+| - | - | - |
+| entity | Entity? | Data of the entity you are patting if you're patting an entity |
+| block | BlockState? | Data of the block you are patting if you're patting a block |
+| boundingBox | Vector3 | The bounding box of the entity or block you're patting |
+| allowHearts | boolean | If you're patting a player and that player doesn't allow hearts, this will become false |
+
+**Returns:**
+
+Can either be a table or a single boolean. Returning a single boolean is like returning the same thing in both table entries.
+
+| Type | Description |
+| - | - |
+| swing | Return true here to cancel **YOUR** swinging or patting animation |
+| particles | Return true here to cancel **YOUR** patting particles |
+
+**Example:**
+
+```lua
+function events.patting(entity, block, boundingBox, allowHearts)
+  print("You are patting something")
 end
 ```
