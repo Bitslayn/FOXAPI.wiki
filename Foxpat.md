@@ -239,7 +239,7 @@ A custom bounding box that defines where people can pat you and the area that he
 # Examples
 There is an easy-to-use script with events similar to Auria's patpat. You can find that [here](https://github.com/Bitslayn/FOXAPI/blob/main/Examples/Foxpat/foxpatEvents.lua).
 
-Play a sound each time you're patted
+## Play a sound each time you're patted
 
 ```lua
 function events.entity_pat()
@@ -250,7 +250,7 @@ end
 
 ---
 
-Emit a custom particle when you pat someone
+## Emit a custom particle when you pat someone
 
 ```lua
 function events.patting(entity, block, boundingBox, allowHearts)
@@ -274,7 +274,7 @@ end
 
 ---
 
-Make your player skull play a sound when a player right clicks it with a stick
+## Make your player skull play a sound when a player right clicks it with a stick
 
 ```lua
 local viewer = client:getViewer()
@@ -300,7 +300,7 @@ end
 
 ---
 
-Emit a custom particle when you pat someone (Using Manuel's [confetti](https://github.com/Manuel-3/figura-scripts/blob/main/src/confetti/confetti.lua))
+## Emit a custom particle when you pat someone (Using Manuel's [confetti](https://github.com/Manuel-3/figura-scripts/blob/main/src/confetti/confetti.lua))
 > [!WARNING]  
 > This example is incomplete and requires that you know how to use confetti!
 
