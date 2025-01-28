@@ -115,7 +115,7 @@ end
 ```
 
 # Configuration
-Foxpat has several configs which you could change. All configs can be changed by overwriting the table entry in `FOXAPI.foxpat.config`. An example of setting the `swingArm` config is shown below.
+Foxpat has several configs which you could change. All configs can be changed by overwriting the table entry in `FOXAPI.foxpat.config`. An example of setting the `swingArm` config is shown below. A script also exists which lets you define all configs at once [here](https://github.com/Bitslayn/FOXAPI/blob/main/Examples/Foxpat/foxpatConfig.lua).
 
 ```lua
 FOXAPI.foxpat.config.swingArm = true
@@ -235,3 +235,105 @@ A custom bounding box that defines where people can pat you and the area that he
 | Type | Default |
 | - | - |
 | Vector3 | - |
+
+# Examples
+There is an easy-to-use script with events similar to Auria's patpat. You can find that [here](https://github.com/Bitslayn/FOXAPI/blob/main/Examples/Foxpat/foxpatEvents.lua).
+
+Play a sound each time you're patted
+
+```lua
+function events.entity_pat()
+  if state == 1 then return end -- Don't play the sound if the state is 1 (State of 1 is when you stop being patted)
+  sounds["entity.fox.ambient"]:setPos(player:getPos()):play()
+end
+```
+
+---
+
+Emit a custom particle when you pat someone
+
+```lua
+function events.patting(entity, block, boundingBox, allowHearts)
+  if allowHearts then -- Players who do not consent to hearts should be respected. Do NOT play ANY sounds or particles on them if this is false.
+    local pos
+    if block then
+      pos = block:getPos():add(0.5, 0, 0.5)
+    elseif entity then
+      pos = entity:getPos()
+    end
+    pos = pos - boundingBox.x_z * 0.5 + vec(
+      math.random(),
+      math.random(),
+      math.random()
+    ) * boundingBox
+    particles:newParticle("minecraft:bubble", pos)
+  end
+  return { false, true } -- Cancel particles but not swinging
+end
+```
+
+---
+
+Make your player skull play a sound when a player right clicks it with a stick
+
+```lua
+local viewer = client:getViewer()
+function events.world_tick()
+  -- Check if the player is looking at a player head and holding an item
+  local check = viewer:getTargetedBlock().id:find("head") and
+      viewer:getHeldItem().id ~= "minecraft:air"
+  FOXAPI.foxpat.config.actAsInteractable = check -- Set the actAsInteractable variable to the result
+end
+
+function events.skull_pat(entity, state, coord)
+  if state == 1 then return end -- Don't play the sound if the state is 1 (State of 1 is when you stop being patted)
+  local heldItem = entity:getHeldItem().id
+
+  if heldItem == "minecraft:stick" then
+    sounds:playSound("minecraft:block.note_block.bell", coord)
+    interaction = true
+  end
+
+  return { not interaction, true } -- Always cancel particles, but cancel swinging if the interaction variable is false.
+end
+```
+
+---
+
+Emit a custom particle when you pat someone (Using Manuel's [confetti](https://github.com/Manuel-3/figura-scripts/blob/main/src/confetti/confetti.lua))
+> [!WARNING]  
+> This example is incomplete and requires that you know how to use confetti!
+
+```lua
+confetti = require("confetti")
+
+confetti.registerSprite("particle", ...) -- Register your particle here (Incomplete)
+
+local function newParticle(pos)
+  confetti.newParticle("particle",
+    pos, vec(0, 0, 0), {
+      billboard = true,
+      ticker = function(particle)
+        -- Your code here (Incomplete)
+      end,
+    })
+end
+
+function events.patting(entity, block, boundingBox, allowHearts)
+  if allowHearts then -- Players who do not consent to hearts should be respected. Do NOT play ANY sounds or particles on them if this is false.
+    local pos
+    if block then
+      pos = block:getPos():add(0.5, 0, 0.5)
+    elseif entity then
+      pos = entity:getPos()
+    end
+    pos = pos - boundingBox.x_z * 0.5 + vec(
+      math.random(),
+      math.random(),
+      math.random()
+    ) * boundingBox
+    newParticle(pos) -- Create a particle using the custom function defined above
+  end
+  return { false, true } -- Cancel particles but not swinging
+end
+```
