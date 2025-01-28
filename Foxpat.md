@@ -1,7 +1,7 @@
 Foxpat allows you to pat other players by holding crouch and right clicking.
 
 # Events
-Uses Figura's EventsAPI. As such, events can be registered the same way you register built-in events.
+Uses Figura's EventsAPI. As such, events can be registered the same way you register built-in events. For more information on events, check out the [Figura Wiki](https://figura-wiki.pages.dev/globals/Events/Event)
 
 > [!NOTE]
 > FOXAPI custom events are not global. You need to require the api to use these events.
