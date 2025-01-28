@@ -277,12 +277,20 @@ end
 ## Make your player skull play a sound when a player right clicks it with a stick
 
 ```lua
-local viewer = client:getViewer()
+local tick
 function events.world_tick()
+  tick = true
+end
+
+local viewer = client:getViewer()
+function events.skull_render()
+  if not tick then return end
   -- Check if the player is looking at a player head and holding an item
   local check = viewer:getTargetedBlock().id:find("head") and
       viewer:getHeldItem().id ~= "minecraft:air"
   FOXAPI.foxpat.config.actAsInteractable = check -- Set the actAsInteractable variable to the result
+  avatar:store("foxpat.actAsInteractable", FOXAPI.foxpat.config.actAsInteractable)
+  tick = false -- Set tick to false, make sure this event only runs once every tick
 end
 
 function events.skull_pat(entity, state, coord)
