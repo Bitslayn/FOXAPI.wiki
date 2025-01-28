@@ -7,14 +7,14 @@ Uses Figura's EventsAPI. As such, events can be registered the same way you regi
 > FOXAPI custom events are not global. You need to require the api to use these events.
 
 ## `ENTITY_PAT()`
-This event runs when you get patted or unpatted.
+This event runs when you get patted or unpatted. The state is the status of the pat event. `0` is for when you're first patted, `1` is when you stop being patted, and `2` is for the duration of you being patted.
 
 **Callback:**
 
 | Name | Type | Description |
 | - | - | - |
 | patter | Player | The player that is patting you |
-| state | Event.Pat.state | The current patting state |
+| state | number | The current patting state |
 
 **Returns:**
 
@@ -46,14 +46,14 @@ end
 ---
 
 ## `SKULL_PAT()`
-This event runs when one of your skulls gets patted or unpatted.
+This event runs when one of your skulls gets patted or unpatted. The state is the status of the pat event. `0` is for when you're first patted, `1` is when you stop being patted, and `2` is for the duration of you being patted.
 
 **Callback:**
 
 | Name | Type | Description |
 | - | - | - |
 | patter | Player | The player patting your skull |
-| state | Event.Pat.state | The current patting state |
+| state | number | The current patting state |
 | coordinates | Vector3 | This skull's coordinates |
 
 **Returns:**
