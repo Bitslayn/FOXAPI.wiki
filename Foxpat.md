@@ -240,11 +240,37 @@ A custom bounding box that defines where people can pat you and the area that he
 A list of each avatar variable and what they do.
 
 ## `petpet`
-
+A function run by the patter after pinging, passes the patter's uuid and how long until that pat expires stored in `holdFor`. Used for player-to-player communication of pats.
 
 Type - `Function`
 
+**Parameters:**
 
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| uuid $\color{#FF0000}{*}$ | string | The uuid of the player patting you |
+| time $\color{#FF0000}{*}$ | number | The amount of ticks before this pat expires |
+
+---
+
+## `petpet.playerHead`
+A function run by the patter after pinging, passes the patter's uuid, how long until that pat expires stored in `holdFor`, and the x, y, and z coordinates of the skull being patted. Used for player-to-player communication of pats.
+
+Type - `Function`
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| uuid $\color{#FF0000}{*}$ | string | The uuid of the player patting your skull |
+| time $\color{#FF0000}{*}$ | number | The amount of ticks before this pat expires |
+| x $\color{#FF0000}{*}$ | number | The skull's x coordinate |
+| y $\color{#FF0000}{*}$ | number | The skull's y coordinate |
+| z $\color{#FF0000}{*}$ | number | The skull's z coordinate |
 
 # Examples
 There is an easy-to-use script with events similar to Auria's patpat. You can find that [here](https://github.com/Bitslayn/FOXAPI/blob/main/Examples/Foxpat/foxpatEvents.lua).
