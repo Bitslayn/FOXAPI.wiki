@@ -338,7 +338,7 @@ end
 
 ---
 
-## Make your player skull play a sound when a player right clicks it with a stick (using actAsInteractable)
+## Make your player skull play a sound when a player right clicks it with a stick (Using actAsInteractable)
 
 ```lua
 local tick
