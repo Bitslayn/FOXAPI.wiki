@@ -124,3 +124,86 @@ $\color{#FF0000}{*}$ required
 | Type | Description |
 | - | - |
 | v | The evaluated argument |
+
+```lua
+  local str = {} -- Not a string
+  -- Check if str is a string, errors with the message "String expected, got table" and the traceback level set to 2
+  assert(type(str) == "string", "String expected, got " .. type(str), 2)
+```
+
+## Vectors
+
+### `hexToRGBA()`
+Parses a hexadecimal string and converts it into a color vector.
+
+The `#` is optional and the hex color can have any length, though only the first 8 digits are read. If the hex string is 4 digits long, it is treated as a short hex string. Returns `vec(0, 0, 0, 1)` if the hex string is invalid. Some special strings are also accepted in place of a hex string.
+
+Written with the help of AuriaFoxGirl
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| hex | string | The 8 digit hex code, or color name |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| Vector4 | The RGBA color as a vector |
+
+```lua
+  print(vectors.hexToRGBA("#ff880088")) -- Prints vec(1, 0.53333, 0, 0.53333)
+```
+
+---
+
+### `intToRGBA()`
+Converts the given integer into a color vector.
+
+If `int` is `nil`, it will default to `0`.
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| int | integer | The integer color |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| Vector4 | The RGBA color as a vector |
+
+```lua
+  print(vectors.intToRGBA(0x88ff8800)) -- Prints vec(1, 0.53333, 0, 0.53333)
+```
+
+---
+
+### `hsvToRGBA()`
+Converts the given HSV values to a color vector.
+
+If `h`, `s`, `v`, or `a` are `nil`, they will default to `0`.
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| int $\color{#FF0000}{*}$ | integer | The integer color |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| Vector4 | The RGBA color as a vector |
+
+```lua
+  print(vectors.hsvToRGBA(32, 1, 1, 0.5)) -- Prints vec(1, 0, 0, 0.5)
+```
