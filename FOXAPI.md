@@ -126,9 +126,9 @@ $\color{#FF0000}{*}$ required
 | v | The evaluated argument |
 
 ```lua
-  local str = {} -- Not a string
-  -- Check if str is a string, errors with the message "String expected, got table" and the traceback level set to 2
-  assert(type(str) == "string", "String expected, got " .. type(str), 2)
+local str = {} -- Not a string
+-- Check if str is a string, errors with the message "String expected, got table" and the traceback level set to 2
+assert(type(str) == "string", "String expected, got " .. type(str), 2)
 ```
 
 ## Vectors
@@ -155,7 +155,7 @@ $\color{#FF0000}{*}$ required
 | Vector4 | The RGBA color as a vector |
 
 ```lua
-  print(vectors.hexToRGBA("#ff880088")) -- Prints vec(1, 0.53333, 0, 0.53333)
+print(vectors.hexToRGBA("#ff880088")) -- Prints vec(1, 0.53333, 0, 0.53333)
 ```
 
 ---
@@ -180,7 +180,7 @@ $\color{#FF0000}{*}$ required
 | Vector4 | The RGBA color as a vector |
 
 ```lua
-  print(vectors.intToRGBA(0x88ff8800)) -- Prints vec(1, 0.53333, 0, 0.53333)
+print(vectors.intToRGBA(0x88ff8800)) -- Prints vec(1, 0.53333, 0, 0.53333)
 ```
 
 ---
@@ -205,5 +205,149 @@ $\color{#FF0000}{*}$ required
 | Vector4 | The RGBA color as a vector |
 
 ```lua
-  print(vectors.hsvToRGBA(32, 1, 1, 0.5)) -- Prints vec(1, 0, 0, 0.5)
+print(vectors.hsvToRGBA(32, 1, 1, 0.5)) -- Prints vec(1, 0, 0, 0.5)
+```
+
+## Config
+
+### `saveTo()`
+Saves the given key and value to the provided config file without changing the active config file.
+
+If `value` is `nil`, the key is removed from the config.
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| file $\color{#FF0000}{*}$ | string | The name of the file to save to |
+| name $\color{#FF0000}{*}$ | string | The key to save the value into |
+| value | any | - |
+
+```lua
+config:saveTo("MyFile", "Key", "Value")
+```
+
+---
+
+### `loadFrom()`
+Loads the given key from the provided config file without changing the active config file.
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| file $\color{#FF0000}{*}$ | string | The name of the file to load from |
+| name $\color{#FF0000}{*}$ | string | The key to load the value of |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| any | - |
+
+```lua
+print(config:saveTo("MyFile", "Key")) -- "Value"
+```
+
+## `Table`
+
+### `contains()`
+Returns whether the pattern matches the table. Uses json.
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| table $\color{#FF0000}{*}$ | table | The table to search through |
+| pattern $\color{#FF0000}{*}$ | string | The pattern to search for in the table |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| boolean | Whether the pattern matched the table |
+
+```lua
+local tbl = { "Foxes are cute", "and so are you" }
+print(table.contains(tbl, "%w* are cute")) -- true
+```
+
+---
+
+### `match()`
+Return the first match in the table. Uses json.
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| table $\color{#FF0000}{*}$ | table | The table to search through |
+| pattern $\color{#FF0000}{*}$ | string | The pattern to search for in the table |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| string | The match found in the table |
+
+```lua
+local tbl = { "Foxes are cute", "and so are you" }
+print(table.match(tbl, "(%w*) are cute")) -- "Foxes"
+```
+
+---
+
+### `gmatch()`
+Match all the values that match the given value in the table. Uses json.
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| table $\color{#FF0000}{*}$ | table | The table to search through |
+| pattern $\color{#FF0000}{*}$ | string | The pattern to search for in the table |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| table | Matches found in the table |
+
+```lua
+local tbl = { "Foxes are cute", "That is cute" }
+print(table.gmatch(tbl, "(%w*) %w* cute")) -- { "Foxes", "That" }
+```
+
+---
+
+### `invert()`
+Returns an inverted table with all keys becoming values and values becoming keys.
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| table $\color{#FF0000}{*}$ | table | The table to invert |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| table | The table with all keys and values flipped |
+
+```lua
+local tbl = { [1] = "A", [2] = "B" }
+print(table.invert(tbl)) -- { A = 1, B = 2 }
 ```
