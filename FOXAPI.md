@@ -18,7 +18,7 @@ Registers a custom event that can be called like a normal event. The super simpl
 ```lua
 events:new("my_event")
 
-function events.my_event() -- Must be all lowercase or all capital
+function events.my_event() -- Can work as all lowercase or all capital
   print("My event ran")
 end
 ```
@@ -53,7 +53,42 @@ events:newRaw("my_event", {
   end,
 })
 
-function events.my_event() -- Must be all lowercase or all capital
+function events.my_event() -- Can work as all lowercase or all capital
   print("My event ran")
 end
+```
+
+---
+
+## `call()`
+Calls a custom event and runs all their functions
+
+**Parameters:**
+
+| Name | Type | Description |
+| - | - | - |
+| eventName | string | The name of the custom event to call |
+| parameters | any... | Parameters to pass into the events |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| table | A table of returns from each event function |
+
+```lua
+-- First registered event
+function events.my_event(param1, param2)
+  print(param1 .. param2) -- Prints foobar
+  return "Hello world!"
+end
+
+-- Second registered event
+function events.my_event(param1, param2)
+  print(param1 .. param2) -- Prints foobar
+  return true
+end
+
+-- Call the events
+print(events:call("my_event", "foo", "bar")) -- Parameter true, prints { "Hello world!", true }
 ```
