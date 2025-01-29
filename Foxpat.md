@@ -239,7 +239,12 @@ A custom bounding box that defines where people can pat you and the area that he
 # Avatar Variables
 A list of each avatar variable and what they do.
 
-## 
+## `petpet`
+
+
+Type - `Function`
+
+
 
 # Examples
 There is an easy-to-use script with events similar to Auria's patpat. You can find that [here](https://github.com/Bitslayn/FOXAPI/blob/main/Examples/Foxpat/foxpatEvents.lua).
