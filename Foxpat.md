@@ -272,6 +272,34 @@ $\color{#FF0000}{*}$ required
 | y $\color{#FF0000}{*}$ | number | The skull's y coordinate |
 | z $\color{#FF0000}{*}$ | number | The skull's z coordinate |
 
+---
+
+## `patpat.noPats`
+A variable which, if made true, signifies you don't wish to be patted. This prevents players using a patpat from swinging, playing a custom patting animation, and emitting particles on your player. In patpat libraries/scripts, this is defined by the `noPats` config.
+
+Type - `Boolean`
+
+---
+
+## `patpat.noHearts`
+A variable which, if made true, signifies to players you don't want patpat particles emitted from your player when they pat you. In patpat libraries/scripts, this is defined by the `noHearts` config.
+
+Type - `Boolean`
+
+---
+
+## `patpat.boundingBox`
+A custom bounding box defining the area particles can spawn in. If you use Bunnypat, this also acts as the hitbox using raycasting aabb. In patpat libraries/scripts, this is defined by the `boundingBox` config.
+
+Type - `Vector3`
+
+---
+
+## `foxpat.actAsInteractable`
+Makes players able to "interact" with you or your skulls without having to crouch and even if you're holding an item. This ignores the `requireEmptyHand` and `requireCrouch` configs.
+
+Type - `Boolean`
+
 # Examples
 There is an easy-to-use script with events similar to Auria's patpat. You can find that [here](https://github.com/Bitslayn/FOXAPI/blob/main/Examples/Foxpat/foxpatEvents.lua).
 
