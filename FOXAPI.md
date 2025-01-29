@@ -11,9 +11,11 @@ Registers a custom event that can be called like a normal event. The super simpl
 
 **Parameters:**
 
+$\color{#FF0000}{*}$ required
+
 | Name | Type | Description |
 | - | - | - |
-| eventName | string | What to call your event |
+| eventName $\color{#FF0000}{*}$ | string | What to call your event |
 
 ```lua
 events:new("my_event")
@@ -32,10 +34,12 @@ This is a really advanced method and if you're ever needing to use this, you alr
 
 **Parameters:**
 
+$\color{#FF0000}{*}$ required
+
 | Name | Type | Description |
 | - | - | - |
-| eventName | string | What to call your event |
-| event | table | The event table |
+| eventName $\color{#FF0000}{*}$ | string | What to call your event |
+| event $\color{#FF0000}{*}$ | table | The event table |
 
 ```lua
 events:newRaw("my_event", {
@@ -65,9 +69,11 @@ Calls a custom event and runs all their functions
 
 **Parameters:**
 
+$\color{#FF0000}{*}$ required
+
 | Name | Type | Description |
 | - | - | - |
-| eventName | string | The name of the custom event to call |
+| eventName $\color{#FF0000}{*}$ | string | The name of the custom event to call |
 | parameters | any... | Parameters to pass into the events |
 
 **Returns:**
@@ -92,3 +98,29 @@ end
 -- Call the events
 print(events:call("my_event", "foo", "bar")) -- Parameter true, prints { "Hello world!", true }
 ```
+
+# Functions
+Miscellaneous functions.
+
+## Generic
+
+### `assert()`
+Raises an error if the value of its argument v is false (i.e., `nil` or `false`); otherwise, returns all its arguments. In case of error, `message` is the error object; when absent, it defaults to `"assertion failed!"`
+
+This is an internal function I modified to include a traceback level.
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| v | any | An argument to evaluate |
+| message | string | The error message, or "Assertion failed!" |
+| level | number | The traceback level |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| v | The evaluated argument |
