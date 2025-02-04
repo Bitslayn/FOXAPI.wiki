@@ -250,7 +250,7 @@ $\color{#FF0000}{*}$ required
 | any | - |
 
 ```lua
-print(config:saveTo("MyFile", "Key")) -- "Value"
+print(config:loadFrom("MyFile", "Key")) -- "Value"
 ```
 
 ## `Table`
