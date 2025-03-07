@@ -223,7 +223,7 @@ What animation should be played while you're patting.
 
 | Type      | Default |
 | --------- | ------- |
-| Animation | -       |
+| Animation|Animation[] | -       |
 
 ## `patParticle`
 
