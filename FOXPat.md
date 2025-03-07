@@ -9,8 +9,8 @@ There is an easy-to-use script with events similar to Auria's patpat. You can fi
 ```lua
 local foxpat = require("FOXAPI/api").foxpat
 
-function events.entity_pat()
-  if state == 1 then return end -- Don't play the sound if the state is 1 (State of 1 is when you stop being patted)
+function events.entity_pat(patter, state)
+  if state == "UNPAT" then return end
   sounds["entity.fox.ambient"]:setPos(player:getPos()):play()
 end
 ```
