@@ -197,6 +197,37 @@ function events.patting(entity, block, boundingBox, allowHearts)
 end
 ```
 
+# Player Data
+
+## `isPatted()`
+
+Returns if the player is currently being patted. Can only be used to check if you're being patted, not another player.
+
+This exists because if two people are patting you and one person stops patting you, `"UNPAT"` will be called from the player who stopped patting you. If you want to be sure everyone has stopped patting you before running something, use player:isPatted().
+
+**Returns:**
+
+Can either be a table or a single boolean. Returning a single boolean is like returning the same thing in both table entries.
+
+| Type    | Description |
+| ------- | ----------- |
+| boolean | -           |
+
+**Example:**
+
+```lua
+local foxpat = require("FOXAPI/api").foxpat
+
+function events.entity_pat(entity, block, boundingBox, allowHearts)
+  if state == "WHILE_PAT" then return end -- Don't run below code if the state is "WHILE_PAT"
+  if state == "UNPAT" and player:isPatted() then return end -- Don't run the below code if someone has stopped patting but another player is still patting
+
+  -- Close eyes while patted
+  animations.model.eyesClose:setPlaying(state == "PAT")
+  animations.model.eyesOpen:setPlaying(state == "UNPAT")
+end
+```
+
 # Configuration
 
 Foxpat has several configs which you could change. All configs can be changed by overwriting the table entry. An example of setting the `swingArm` config is shown below. A script also exists which lets you define all configs at once [here](https://github.com/Bitslayn/FOXAPI/blob/main/Examples/Foxpat/foxpatConfig.lua).
@@ -221,8 +252,8 @@ Whether patting should swing your arm. Recommended to turn this off when you set
 
 What animation should be played while you're patting.
 
-| Type      | Default |
-| --------- | ------- |
+| Type                   | Default |
+| ---------------------- | ------- |
 | Animation\|Animation[] | -       |
 
 ## `patParticle`
