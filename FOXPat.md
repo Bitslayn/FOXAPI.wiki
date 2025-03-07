@@ -2,8 +2,6 @@ Foxpat allows you to pat other players by holding crouch and right clicking.
 
 # Examples
 
-There is an easy-to-use script with events similar to Auria's patpat. You can find that [here](https://github.com/Bitslayn/FOXAPI/blob/main/Examples/Foxpat/foxpatEvents.lua).
-
 ## Play a sound each time you're patted
 
 ```lua
