@@ -22,28 +22,26 @@ If you wish to manually add the AFK indicator in your nameplate. Can be useful i
 
 ### Simple
 ```lua
-require("FOXAPI.api") -- Require FOXAPI
+local afk = require("FOXAPI.api").afk -- Require FOXAPI's AFK module
 
-local foxafk = FOXAPI.afk -- Access FoxAFK module globals
-foxafk.config.usePlaceholder = false -- Disable the placeholder system
+afk.config.usePlaceholder = false -- Disable the placeholder system
 
 function events.tick()
-  nameplate.ALL("Steve" .. foxapi.fancyAFK) -- Set your nameplate to Steve [AFK 3:00] but manually
+  nameplate.ALL:setText("Steve" .. afk.fancyAFK) -- Set your nameplate to Steve [AFK 3:00] but manually
 end
 ```
 
 ### Advanced
 ```lua
-require("FOXAPI.api") -- Require FOXAPI
+local afk = require("FOXAPI.api").afk -- Require FOXAPI's AFK module
 
-local foxafk = FOXAPI.afk -- Access FoxAFK module globals
-foxafk.config.usePlaceholder = false -- Disable the placeholder system
+afk.config.usePlaceholder = false -- Disable the placeholder system
 
 function events.tick()
-  if foxapi.isAFK then
-    nameplate.ALL("Steve [AFK " .. foxapi.afk .. "]" ) -- Set your nameplate to Steve [AFK 3:00] but manually
+  if afk.isAFK then
+    nameplate.ALL:setText("Steve [AFK " .. afk.afk .. "]" ) -- Set your nameplate to Steve [AFK 3:00] but manually
   else
-    nameplate.ALL("Steve") -- Set your nameplate to Steve
+    nameplate.ALL:setText("Steve") -- Set your nameplate to Steve
   end
 end
 ```
@@ -51,15 +49,13 @@ end
 ## Play a honk shoo sound randomly while you're AFK
 
 ```lua
-require("FOXAPI.api") -- Require FOXAPI
-
-local foxafk = FOXAPI.afk -- Access FoxAFK module globals
+local afk = require("FOXAPI.api").afk -- Require FOXAPI's AFK module
 
 local timer = 0
 local timerMin, timerMax = 5 * 20, 25 * 20 -- The soonest or latest to play the sound
 local timerEnd = math.random(timerMin, timerMax)
 function events.tick()
-  if foxafk.isAFK then -- While you're AFK
+  if afk.isAFK then -- While you're AFK
     timer = timer + 1
     if timer >= timerEnd then
       if player:isLoaded() then -- You're getting the player's pos, you should check if the player is loaded
@@ -76,17 +72,15 @@ end
 ## Play an animation when you start being AFK and another when you stop being AFK
 
 ```lua
-require("FOXAPI.api") -- Require FOXAPI
-
-local foxafk = FOXAPI.afk -- Access FoxAFK module globals
+local afk = require("FOXAPI.api").afk -- Require FOXAPI's AFK module
 
 local wasAFK
 function events.tick()
-  if wasAFK ~= foxafk.isAFK then
-    animations.player.afkAnimation:setPlaying(foxafk.isAFK) -- Animation to play when you become AFK
-    animations.player.unafkAnimation:setPlaying(not foxafk.isAFK) -- Animation to play when you stop being AFK
+  if wasAFK ~= afk.isAFK then
+    animations.player.afkAnimation:setPlaying(afk.isAFK) -- Animation to play when you become AFK
+    animations.player.unafkAnimation:setPlaying(not afk.isAFK) -- Animation to play when you stop being AFK
 
-    wasAFK = foxafk.isAFK
+    wasAFK = afk.isAFK
   end
 end
 ```
@@ -94,13 +88,11 @@ end
 ---
 
 # Configuration
-FoxAFK has several configs which you could change. All configs can be changed by overwriting the table entry in `FOXAPI.afk.config`. An example of setting the `timeUntilAFK` config is shown below.
+FoxAFK has several configs which you could change. All configs can be changed by overwriting the table entry. An example of setting the `timeUntilAFK` config is shown below.
 
 ```lua
-require("FOXAPI.api") -- Require FOXAPI
-
-local foxafk = FOXAPI.afk -- Access FoxAFK module globals
-foxafk.config.timeUntilAFK = 20 * 60 -- Set AFK time to 60 seconds converted to ticks
+local afk = require("FOXAPI.api").afk -- Require FOXAPI's AFK module
+afk.config.timeUntilAFK = 20 * 60 -- Set AFK time to 60 seconds converted to ticks
 ```
 
 ## `timeUntilAFK`
