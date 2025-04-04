@@ -387,6 +387,12 @@ $\color{#FF0000}{*}$ required
 | uuid $\color{#FF0000}{*}$ | string | The uuid of the player patting you          |
 | time $\color{#FF0000}{*}$ | number | The amount of ticks before this pat expires |
 
+**Returns:**
+
+| Name                      | Type   | Description                                 |
+| ------------------------- | ------ | ------------------------------------------- |
+| cancel | boolean\|boolean[] | Whether particles or patting animations/swinging should be cancelled. If this is true, both should be cancelled. If this is a table and the first boolean is true, patting animations or swinging should be cancelled. If this is a table and the second boolean is true, emitting particles should be cancelled. |
+
 ---
 
 ## `petpet.playerHead`
@@ -406,6 +412,12 @@ $\color{#FF0000}{*}$ required
 | x $\color{#FF0000}{*}$    | number | The skull's x coordinate                    |
 | y $\color{#FF0000}{*}$    | number | The skull's y coordinate                    |
 | z $\color{#FF0000}{*}$    | number | The skull's z coordinate                    |
+
+**Returns:**
+
+| Name                      | Type   | Description                                 |
+| ------------------------- | ------ | ------------------------------------------- |
+| cancel | boolean\|boolean[] | Whether particles or patting animations/swinging should be cancelled. If this is true, both should be cancelled. If this is a table and the first boolean is true, patting animations or swinging should be cancelled. If this is a table and the second boolean is true, emitting particles should be cancelled. |
 
 ---
 
