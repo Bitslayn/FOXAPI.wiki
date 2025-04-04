@@ -389,6 +389,9 @@ $\color{#FF0000}{*}$ required
 
 **Returns:**
 
+> [!NOTE]
+> This is added by FOXPat. Patpat functions made by other libraries may not support this.
+
 | Name                      | Type   | Description                                 |
 | ------------------------- | ------ | ------------------------------------------- |
 | cancel | boolean\|boolean[] | Whether particles or patting animations/swinging should be cancelled. If this is true, both should be cancelled. If this is a table and the first boolean is true, patting animations or swinging should be cancelled. If this is a table and the second boolean is true, emitting particles should be cancelled. |
@@ -414,6 +417,9 @@ $\color{#FF0000}{*}$ required
 | z $\color{#FF0000}{*}$    | number | The skull's z coordinate                    |
 
 **Returns:**
+
+> [!NOTE]
+> This is added by FOXPat. Patpat functions made by other libraries may not support this.
 
 | Name                      | Type   | Description                                 |
 | ------------------------- | ------ | ------------------------------------------- |
