@@ -211,9 +211,9 @@ If a position is provided, returns if one of your skulls at that position is bei
 
 $\color{#FF0000}{*}$ required
 
-| Name | Type   | Description                       |
-| ---- | ------ | --------------------------------- |
-| pos  | string | The position of your player skull |
+| Name | Type    | Description                       |
+| ---- | ------- | --------------------------------- |
+| pos  | Vector3 | The position of your player skull |
 
 | Name | Type   | Description                         |
 | ---- | ------ | ----------------------------------- |
