@@ -205,9 +205,23 @@ Returns if the player is currently being patted. Can only be used to check if yo
 
 This exists because if two people are patting you and one person stops patting you, `"UNPAT"` will be called from the player who stopped patting you. If you want to be sure everyone has stopped patting you before running something, use player:isPatted().
 
-**Returns:**
+If a position is provided, returns if one of your skulls at that position is being patted.
 
-Can either be a table or a single boolean. Returning a single boolean is like returning the same thing in both table entries.
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type   | Description                       |
+| ---- | ------ | --------------------------------- |
+| pos  | string | The position of your player skull |
+
+| Name | Type   | Description                         |
+| ---- | ------ | ----------------------------------- |
+| x    | number | The x position of your player skull |
+| y    | number | The y position of your player skull |
+| z    | number | The z position of your player skull |
+
+**Returns:**
 
 | Type    | Description |
 | ------- | ----------- |
