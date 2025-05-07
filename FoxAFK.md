@@ -16,7 +16,7 @@ nameplate.ALL:setText("Steve${afk}")
 
 More information on Nameplates: https://figura-wiki.pages.dev/globals/Nameplate
 
-## Manual Nameplate
+## Manual Nameplate (USE FOR TEXT TASKS ONLY)
 
 If you wish to manually add the AFK indicator in your nameplate. Can be useful if you want to use this with text tasks.
 
@@ -31,7 +31,7 @@ function events.tick()
 end
 ```
 
-### Advanced (USE FOR TEXT TASKS ONLY)
+### Advanced
 ```lua
 local afkMod = require("FOXAPI.api").afk -- Require FOXAPI's AFK module
 
