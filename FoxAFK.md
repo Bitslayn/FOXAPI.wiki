@@ -11,10 +11,13 @@ Sets your nameplate to `Steve [AFK 3:00]` when you are AFK and `Steve` when you 
 
 ```lua
 -- Set nameplate on init, a require isn't required
-nameplate.ALL:setText("Steve${afk}")
+nameplate.ALL:setText("Steve${afk}") -- THIS IS ALL YOU HAVE TO DO FOR NAMEPLATES
 ```
 
 More information on Nameplates: https://figura-wiki.pages.dev/globals/Nameplate
+
+<details>
+  <summary>!!!ADVANCED SECTION FOR TEXT TASKS ONLY!!!</summary>
 
 ## Manual Nameplate (USE FOR TEXT TASKS ONLY)
 
@@ -45,6 +48,7 @@ function events.tick()
   end
 end
 ```
+</details>
 
 ## Play a honk shoo sound randomly while you're AFK
 
