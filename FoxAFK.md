@@ -20,7 +20,7 @@ More information on Nameplates: https://figura-wiki.pages.dev/globals/Nameplate
 
 If you wish to manually add the AFK indicator in your nameplate. Can be useful if you want to use this with text tasks.
 
-### Simple
+### Simple Text Tasks (DON'T USE FOR NAMEPLATES)
 ```lua
 local afkMod = require("FOXAPI.api").afk -- Require FOXAPI's AFK module
 
@@ -31,7 +31,7 @@ function events.tick()
 end
 ```
 
-### Text Tasks (Don't use for nameplates)
+### Advanced Text Tasks (DON'T USE FOR NAMEPLATES)
 ```lua
 local afkMod = require("FOXAPI.api").afk -- Require FOXAPI's AFK module
 
