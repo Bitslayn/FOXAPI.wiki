@@ -31,7 +31,7 @@ function events.tick()
 end
 ```
 
-### Advanced
+### Text Tasks (Don't use for nameplates)
 ```lua
 local afkMod = require("FOXAPI.api").afk -- Require FOXAPI's AFK module
 
