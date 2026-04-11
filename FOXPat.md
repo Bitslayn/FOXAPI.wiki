@@ -404,7 +404,7 @@ $\color{#FF0000}{*}$ required
 **Returns:**
 
 > [!NOTE]
-> This is added by FOXPat. Patpat functions made by other libraries may not support this. This mirrors FOXPat 1.2.0, and previous versions of FOXPat returned `table<number, boolean>[]` or FOXAPI event returns.
+> This is added by FOXPat. Patpat functions made by other libraries may not support this. This mirrors FOXPat 1.2.0, and previous versions of FOXPat returned `[boolean, boolean][]` or FOXAPI event returns.
 
 | Name     | Type     | Description                                                                               |
 | -------- | -------- | ----------------------------------------------------------------------------------------- |
